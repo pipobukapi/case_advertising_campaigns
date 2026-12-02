@@ -9,7 +9,13 @@ DATE_COLUMNS = ('Начальная дата', 'Конечная дата')
 TEXT_COLUMNS = ('Тип кампании', 'Платформа', 'Город')
 REQUIRED_COLUMNS = (*INTEGER_COLUMNS, *FLOAT_COLUMNS, *DATE_COLUMNS, *TEXT_COLUMNS)
 
+
 def load_campaigns(file_path: str | Path) -> pd.DataFrame:
+    """Загрузить UTF-8 CSV и проверить обязательные поля и типы.
+
+    Даты возвращаются как datetime64, числовые поля — int64/float64.
+    Некорректные данные вызывают ValueError; ошибки файлов не скрываются.
+    """
     df = pd.read_csv(file_path, encoding='utf-8-sig', dtype=str)
     missing = [column for column in REQUIRED_COLUMNS if column not in df.columns]
     if missing:
